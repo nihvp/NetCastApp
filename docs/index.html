@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCast | High-Performance LG TV Remote App</title>
+    <title>NetCastApp | High-Performance LG TV Remote App</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -305,6 +305,14 @@
             align-items: center;
         }
 
+        .disclaimer {
+            max-width: 640px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            text-align: center;
+            opacity: 0.8;
+        }
+
         .footer-links {
             display: flex;
             gap: 1.5rem;
@@ -321,7 +329,7 @@
 <body>
     <main class="container">
         <header>
-            <h1>NetCast</h1>
+            <h1>NetCastApp</h1>
             <p class="subtitle">When my TV remote finally died, I refused to download a spammy, ad-filled replacement. So, I built a fast, clean, open-source alternative.</p>
             
             <div class="button-group">
@@ -345,22 +353,22 @@
 
         <section class="screenshot-showcase">
             <div class="mockup">
-                <img src="assets/screenshot_1.jpeg" alt="NetCast Screen 1" />
+                <img src="assets/screenshot_1.jpeg" alt="NetCastApp: Pairing screen" loading="lazy" />
             </div>
             <div class="mockup">
-                <img src="assets/screenshot_2.jpeg" alt="NetCast Screen 2" />
+                <img src="assets/screenshot_2.jpeg" alt="NetCastApp: Main remote with D-pad, volume and channel controls" loading="lazy" />
             </div>
             <div class="mockup">
-                <img src="assets/screenshot_3.jpeg" alt="NetCast Screen 3" />
+                <img src="assets/screenshot_3.jpeg" alt="NetCastApp: Extra controls and colour buttons" loading="lazy" />
             </div>
             <div class="mockup">
-                <img src="assets/screenshot_6.jpeg" alt="NetCast Screen 4" />
+                <img src="assets/screenshot_6.jpeg" alt="NetCastApp: Settings with haptic feedback toggle" loading="lazy" />
             </div>
             <div class="mockup">
-                <img src="assets/screenshot_4.jpeg" alt="NetCast Screen 5" />
+                <img src="assets/screenshot_4.jpeg" alt="NetCastApp: Numpad" loading="lazy" />
             </div>
             <div class="mockup">
-                <img src="assets/screenshot_5.jpeg" alt="NetCast Screen 6" />
+                <img src="assets/screenshot_5.jpeg" alt="NetCastApp: Magic Trackpad" loading="lazy" />
             </div>
         </section>
 
@@ -375,7 +383,7 @@
             </div>
             <div class="card">
                 <h3>⚡ Pair Once and Forget</h3>
-                <p>The app remembers your TV securely. Just open the app and it silently reconnects in the background instantly.</p>
+                <p>The app remembers your TV on your phone. Just open the app and it silently reconnects in the background instantly.</p>
             </div>
             <div class="card">
                 <h3>🛡️ Fast & Private</h3>
@@ -396,12 +404,12 @@
             <div class="grid" style="margin-bottom: 5rem;">
                 <div class="card">
                     <h3>Android</h3>
-                    <p>Grab the latest <code>NetCastApp.apk</code> file from the <a href="https://github.com/nihvp/NetCastApp/releases">releases page</a> and install it directly on your phone.</p>
+                    <p>Grab the <code>.apk</code> file from the latest release on the <a href="https://github.com/nihvp/NetCastApp/releases">releases page</a> and install it directly on your phone. Upgrading from v2.0.1 or earlier? Uninstall the old app first: v2.1.0 is signed with a new key, so you'll pair with your TV once more.</p>
                 </div>
                 
                 <div class="card">
                     <h3>Web Browser (Self-Hosted)</h3>
-                    <p>Don't want an app? You can run NetCast in any browser by spinning up our lightweight proxy server. Just navigate to the <code>webapp</code> folder in the source code, run <code>npm install</code> then <code>npm start</code> (Node.js 18+), or skip the install and run <code>python3 server.py</code> instead. Then visit <code>localhost:3000</code>!</p>
+                    <p>Don't want an app? You can run NetCastApp in any browser by spinning up our lightweight proxy server. Just navigate to the <code>webapp</code> folder in the source code, run <code>npm install</code> then <code>npm start</code> (Node.js 18+), or skip the install and run <code>python3 server.py</code> instead. Then visit <code>localhost:3000</code>!</p>
                 </div>
 
                 <div class="card">
@@ -414,17 +422,17 @@
         <section class="faq-container">
             <h2>Frequently Asked Questions</h2>
             
-            <details open>
+            <details>
                 <summary>Will this work with my TV?</summary>
-                <p>NetCast uses the LG ROAP protocol. Generally, if your LG Smart TV was made before 2014 (NetCast era) and connects to WiFi, it should work perfectly!</p>
+                <p>NetCastApp uses the LG ROAP protocol. Generally, if your LG Smart TV was made before 2014 (NetCast era) and connects to WiFi, it should work perfectly!</p>
             </details>
 
-            <details open>
+            <details>
                 <summary>Why is it asking for a PIN?</summary>
                 <p>It's just a one-time security check from the TV to make sure your phone is actually allowed to control it on your home network.</p>
             </details>
 
-            <details open>
+            <details>
                 <summary>Is it really free?</summary>
                 <p>Yes. 100% free forever. It's an open-source hobby project.</p>
             </details>
@@ -436,6 +444,7 @@
                 <a href="https://github.com/nihvp/NetCastApp">GitHub Repository</a>
                 <a href="https://github.com/nihvp/NetCastApp/issues">Report an Issue</a>
             </div>
+            <p class="disclaimer">Disclaimer: This application is an independent third-party tool and is NOT affiliated with, endorsed by, or associated with LG Electronics Inc. "LG" and "NetCast" are registered trademarks of LG Electronics Inc.</p>
         </footer>
     </main>
 </body>

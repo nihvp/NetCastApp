@@ -133,7 +133,7 @@ class ProxyHandler(SimpleHTTPRequestHandler):
             self.send_json(500, {'error': str(e)})
 
 if __name__ == '__main__':
-    print(f"NetCast Proxy Server running on http://0.0.0.0:{PORT}")
+    print(f"NetCastApp proxy server running on http://0.0.0.0:{PORT}")
     server = ThreadingHTTPServer(('0.0.0.0', PORT), ProxyHandler)
     try:
         server.serve_forever()
