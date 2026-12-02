@@ -34,19 +34,24 @@ NetCast talks directly to your TV over your local network (using the ROAP protoc
 3. Install it directly on your phone (you might need to allow "Install from unknown sources").
 
 ### Web App (Self-Hosted)
-Don't want to install a mobile app? You can run NetCast right from any web browser by spinning up the lightweight Node.js proxy server.
+Don't want to install a mobile app? You can run NetCast right from any web browser by spinning up the lightweight proxy server. There are two interchangeable versions; pick whichever runtime you already have.
 
+**Node.js (18 or newer):**
 ```bash
-# Navigate to the webapp directory
 cd webapp
-
-# Install dependencies
 npm install
-
-# Start the proxy server
 npm start
 ```
+
+**Python 3 (no dependencies to install):**
+```bash
+cd webapp
+python3 server.py
+```
+
 Now just open `http://localhost:3000` (or your computer's local IP address) on any phone, tablet, or PC on your network!
+
+> **Note:** The proxy has no login and listens on your whole network, so only run it on a home network you trust. It only forwards requests to private LAN addresses (`10.x`, `172.16–31.x`, `192.168.x`) on the TV's ROAP port.
 
 ### iOS (Local Build)
 Apple's App Store rules mean you'll need to build the app yourself to run it on an iPhone. If you have a Mac and React Native set up:
@@ -65,9 +70,9 @@ npx react-native run-ios
 
 ## Tech Stuff
 * **Mobile App:** Built with React Native
-* **Web App:** Built with plain HTML/JS and an Express (Node.js) proxy
+* **Web App:** Built with plain HTML/JS and a tiny proxy server (Express on Node.js, or Python's standard library)
 * **Networking:** Standard fetch API sending raw XML HTTP POST requests (ROAP API)
-* **Storage:** `@react-native-async-storage/async-storage` for remembering your pairing sessions securely.
+* **Storage:** `@react-native-async-storage/async-storage` (mobile) and `localStorage` (web) for remembering your TV's IP, pairing PIN, and session on your device.
 
 ---
 Built with ❤️ to solve a problem, not sell your data.
