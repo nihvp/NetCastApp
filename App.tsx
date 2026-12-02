@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { View, ActivityIndicator, Button, Text, StyleSheet, AppState, StatusBar, useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -27,6 +27,29 @@ export default function App() {
     loadSession();
   }, []);
 
+  const silentReconnect = useCallback(async () => {
+    setLoading(true);
+    const xml = `<?xml version="1.0" encoding="utf-8"?><auth><type>AuthReq</type><value>${savedPin}</value></auth>`;
+    try {
+      const response = await fetchWithTimeout(`http://${ipAddress}:8080/roap/api/auth`, {
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/atom+xml' }, 
+        body: xml,
+      });
+      const match = (await response.text()).match(/<session>(.*?)<\/session>/);
+      
+      if (match && match[1]) {
+        await AsyncStorage.setItem('@tv_session', match[1]);
+        setSessionId(match[1]);
+      } else {
+        alert('TV rejected the connection. Is it on?');
+      }
+    } catch { 
+      alert('Could not reach TV. Make sure it is turned on.'); 
+    }
+    setLoading(false);
+  }, [ipAddress, savedPin]);
+
   //Reconnects silently if you background the app and come back
   useEffect(() => {
     const subscription = AppState.addEventListener('change', nextAppState => {
@@ -36,7 +59,7 @@ export default function App() {
     });
 
     return () => subscription.remove();
-  }, [ipAddress, savedPin, sessionId]);
+  }, [ipAddress, savedPin, sessionId, silentReconnect]);
 
   const handleAuthSuccess = async (ip, session, pin) => {
     await AsyncStorage.setItem('@tv_ip', ip);
@@ -58,29 +81,6 @@ export default function App() {
     setIpAddress(null);
     setSessionId(null);
     setSavedPin(null);
-  };
-
-  const silentReconnect = async () => {
-    setLoading(true);
-    const xml = `<?xml version="1.0" encoding="utf-8"?><auth><type>AuthReq</type><value>${savedPin}</value></auth>`;
-    try {
-      const response = await fetchWithTimeout(`http://${ipAddress}:8080/roap/api/auth`, {
-        method: 'POST', 
-        headers: { 'Content-Type': 'application/atom+xml' }, 
-        body: xml,
-      });
-      const match = (await response.text()).match(/<session>(.*?)<\/session>/);
-      
-      if (match && match[1]) {
-        await AsyncStorage.setItem('@tv_session', match[1]);
-        setSessionId(match[1]);
-      } else {
-        alert('TV rejected the connection. Is it on?');
-      }
-    } catch (e) { 
-      alert('Could not reach TV. Make sure it is turned on.'); 
-    }
-    setLoading(false);
   };
 
   if (loading) {
