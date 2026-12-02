@@ -184,7 +184,7 @@ export default function NetCastRemote({ ipAddress, sessionId, onDisconnect }) {
     >
       {/* Header */}
       <View style={[theme.headerRow, { width: Math.min(screenWidth, 440), alignSelf: 'center' }]}>
-        <Text style={theme.header}>NetCast Remote</Text>
+        <Text style={theme.header}>NetCastApp</Text>
         <TouchableOpacity
           onPress={() => setShowSettings(true)}
           style={theme.settingsBtn}
