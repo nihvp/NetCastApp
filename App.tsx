@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetCastAuth from './src/NetCastAuth';
 import NetCastRemote from './src/NetCastRemote';
+import { fetchWithTimeout } from './src/fetchWithTimeout';
 
 export default function App() {
   const [ipAddress, setIpAddress] = useState(null);
@@ -63,7 +64,7 @@ export default function App() {
     setLoading(true);
     const xml = `<?xml version="1.0" encoding="utf-8"?><auth><type>AuthReq</type><value>${savedPin}</value></auth>`;
     try {
-      const response = await fetch(`http://${ipAddress}:8080/roap/api/auth`, {
+      const response = await fetchWithTimeout(`http://${ipAddress}:8080/roap/api/auth`, {
         method: 'POST', 
         headers: { 'Content-Type': 'application/atom+xml' }, 
         body: xml,
