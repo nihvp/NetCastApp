@@ -14,6 +14,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { fetchWithTimeout } from './fetchWithTimeout';
 
 export default function NetCastAuth({ onAuthSuccess }) {
   const [ipAddress, setIpAddress] = useState('');
@@ -39,7 +40,7 @@ export default function NetCastAuth({ onAuthSuccess }) {
 
     const xml = `<?xml version="1.0" encoding="utf-8"?><auth><type>AuthKeyReq</type></auth>`;
     try {
-      await fetch(`http://${cleanIp}:8080/roap/api/auth`, {
+      await fetchWithTimeout(`http://${cleanIp}:8080/roap/api/auth`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/atom+xml' },
         body: xml
@@ -55,7 +56,7 @@ export default function NetCastAuth({ onAuthSuccess }) {
     setLoading(true);
     const xml = `<?xml version="1.0" encoding="utf-8"?><auth><type>AuthReq</type><value>${pin}</value></auth>`;
     try {
-      const response = await fetch(`http://${ipAddress}:8080/roap/api/auth`, {
+      const response = await fetchWithTimeout(`http://${ipAddress}:8080/roap/api/auth`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/atom+xml' },
         body: xml

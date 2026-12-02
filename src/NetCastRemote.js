@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Settings } from 'lucide-react-native';
 import { useThrottle } from './useThrottle';
 
@@ -37,6 +38,24 @@ export default function NetCastRemote({ ipAddress, sessionId, onDisconnect }) {
   const [showSettings, setShowSettings] = useState(false);
   const [showTrackpad, setShowTrackpad] = useState(false);
   const [hapticsEnabled, setHapticsEnabled] = useState(true);
+  // The trackpad PanResponder is created once, so it reads haptics from a ref to see the latest value
+  const hapticsRef = useRef(true);
+
+  useEffect(() => {
+    AsyncStorage.getItem('@haptics_enabled').then(value => {
+      if (value !== null) {
+        const enabled = value === 'true';
+        hapticsRef.current = enabled;
+        setHapticsEnabled(enabled);
+      }
+    }).catch(() => {});
+  }, []);
+
+  const toggleHaptics = (enabled) => {
+    hapticsRef.current = enabled;
+    setHapticsEnabled(enabled);
+    AsyncStorage.setItem('@haptics_enabled', String(enabled)).catch(() => {});
+  };
 
   const isDark = useColorScheme() === 'dark';
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
@@ -138,7 +157,7 @@ export default function NetCastRemote({ ipAddress, sessionId, onDisconnect }) {
       onPanResponderRelease: (evt, gestureState) => {
         // If movement was negligible, register it as a click
         if (Math.abs(gestureState.dx) < 5 && Math.abs(gestureState.dy) < 5) {
-          if (hapticsEnabled) ReactNativeHapticFeedback.trigger("impactMedium", hapticOptions);
+          if (hapticsRef.current) ReactNativeHapticFeedback.trigger("impactMedium", hapticOptions);
           sendTouchCommand('HandleTouchClick');
         }
       }
@@ -547,7 +566,7 @@ export default function NetCastRemote({ ipAddress, sessionId, onDisconnect }) {
             <Text style={theme.settingsHeader}>Settings</Text>
             <View style={theme.switchRow}>
               <Text style={theme.infoText}>Haptic Feedback</Text>
-              <Switch value={hapticsEnabled} onValueChange={setHapticsEnabled} />
+              <Switch value={hapticsEnabled} onValueChange={toggleHaptics} />
             </View>
             <View style={theme.divider} />
             <Text style={[theme.infoText, { marginBottom: 15 }]}>TV IP: {ipAddress}</Text>
