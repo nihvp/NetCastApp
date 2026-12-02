@@ -1,0 +1,89 @@
+# Builds a signed release APK on GitHub's servers.
+#
+# Run it manually from the Actions tab ("Run workflow"), or push a version tag
+# (e.g. `git tag v1.1 && git push origin v1.1`) to also publish a GitHub release
+# with NetCastApp.apk attached.
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64    base64 of my-upload-key.keystore
+#   ANDROID_KEYSTORE_PASSWORD  keystore password (also used as the key password)
+
+name: Android release APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # needed to create the GitHub release on tag pushes
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets must be set"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/my-upload-key.keystore
+
+      - name: Build release APK
+        working-directory: android
+        env:
+          # Gradle reads ORG_GRADLE_PROJECT_* env vars as project properties,
+          # so the passwords never appear on a command line or in a file.
+          ORG_GRADLE_PROJECT_MYAPP_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_MYAPP_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        # Phones only: skip the x86 emulator ABIs to roughly halve native build time.
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+
+      - name: Check APK signature
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk | grep -E "Signer #1 certificate (DN|SHA-256)"
+          cp android/app/build/outputs/apk/release/app-release.apk NetCastApp.apk
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f android/app/my-upload-key.keystore
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: NetCastApp-apk
+          path: NetCastApp.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" NetCastApp.apk --title "NetCast $GITHUB_REF_NAME" --generate-notes

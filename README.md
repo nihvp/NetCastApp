@@ -33,6 +33,8 @@ NetCast talks directly to your TV over your local network (using the ROAP protoc
 2. Download the latest `NetCastApp.apk`.
 3. Install it directly on your phone (you might need to allow "Install from unknown sources").
 
+> **Upgrading from v1.0?** Version 1.1 is signed with a new key, so Android won't install it over the old app. Uninstall NetCast first, then install the new APK. You'll need to pair with your TV again once.
+
 ### Web App (Self-Hosted)
 Don't want to install a mobile app? You can run NetCast right from any web browser by spinning up the lightweight proxy server. There are two interchangeable versions; pick whichever runtime you already have.
 
