@@ -8,14 +8,14 @@ NetCastApp talks directly to your TV over your local network (using the ROAP pro
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/screenshot_1.jpeg" width="30%" alt="NetCastApp Screenshot 1" />
-  <img src="docs/assets/screenshot_2.jpeg" width="30%" alt="NetCastApp Screenshot 2" />
-  <img src="docs/assets/screenshot_3.jpeg" width="30%" alt="NetCastApp Screenshot 3" />
+  <img src="docs/assets/screenshot_1.jpeg" width="30%" alt="NetCastApp: Pairing screen" />
+  <img src="docs/assets/screenshot_2.jpeg" width="30%" alt="NetCastApp: Main remote with D-pad, volume and channel controls" />
+  <img src="docs/assets/screenshot_3.jpeg" width="30%" alt="NetCastApp: Extra controls and colour buttons" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot_6.jpeg" width="30%" alt="NetCastApp Screenshot 4" />
-  <img src="docs/assets/screenshot_4.jpeg" width="30%" alt="NetCastApp Screenshot 5" />
-  <img src="docs/assets/screenshot_5.jpeg" width="30%" alt="NetCastApp Screenshot 6" />
+  <img src="docs/assets/screenshot_6.jpeg" width="30%" alt="NetCastApp: Settings with haptic feedback toggle" />
+  <img src="docs/assets/screenshot_4.jpeg" width="30%" alt="NetCastApp: Numpad" />
+  <img src="docs/assets/screenshot_5.jpeg" width="30%" alt="NetCastApp: Magic Trackpad" />
 </p>
 
 ## Features
