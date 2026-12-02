@@ -202,13 +202,15 @@ let lastTouchY = 0;
 let lastMoveTime = 0;
 
 let isPointerDown = false;
+let startX = 0;
+let startY = 0;
 
 trackpad.addEventListener('pointerdown', (e) => {
   isPointerDown = true;
   trackpad.setPointerCapture(e.pointerId);
-  lastTouchX = e.clientX;
-  lastTouchY = e.clientY;
-  lastMoveTime = Date.now();
+  lastTouchX = startX = e.clientX;
+  lastTouchY = startY = e.clientY;
+  lastMoveTime = 0;
 });
 
 trackpad.addEventListener('pointermove', (e) => {
@@ -236,9 +238,9 @@ trackpad.addEventListener('pointerup', (e) => {
   isPointerDown = false;
   trackpad.releasePointerCapture(e.pointerId);
   
-  // If no movement, treat as click
-  if (Date.now() - lastMoveTime > 150) {
-    if (navigator.vibrate) navigator.vibrate(20);
+  // If the pointer barely moved since it went down, treat it as a click
+  if (Math.abs(e.clientX - startX) < 5 && Math.abs(e.clientY - startY) < 5) {
+    if (hapticsEnabled && navigator.vibrate) navigator.vibrate(20);
     const xml = `<?xml version="1.0" encoding="utf-8"?><command><session>${currentSession}</session><type>HandleTouchClick</type></command>`;
     proxyTVRequest('command', xml).catch(() => {});
   }
