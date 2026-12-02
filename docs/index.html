@@ -305,6 +305,14 @@
             align-items: center;
         }
 
+        .disclaimer {
+            max-width: 640px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            text-align: center;
+            opacity: 0.8;
+        }
+
         .footer-links {
             display: flex;
             gap: 1.5rem;
@@ -414,17 +422,17 @@
         <section class="faq-container">
             <h2>Frequently Asked Questions</h2>
             
-            <details open>
+            <details>
                 <summary>Will this work with my TV?</summary>
                 <p>NetCastApp uses the LG ROAP protocol. Generally, if your LG Smart TV was made before 2014 (NetCast era) and connects to WiFi, it should work perfectly!</p>
             </details>
 
-            <details open>
+            <details>
                 <summary>Why is it asking for a PIN?</summary>
                 <p>It's just a one-time security check from the TV to make sure your phone is actually allowed to control it on your home network.</p>
             </details>
 
-            <details open>
+            <details>
                 <summary>Is it really free?</summary>
                 <p>Yes. 100% free forever. It's an open-source hobby project.</p>
             </details>
@@ -436,6 +444,7 @@
                 <a href="https://github.com/nihvp/NetCastApp">GitHub Repository</a>
                 <a href="https://github.com/nihvp/NetCastApp/issues">Report an Issue</a>
             </div>
+            <p class="disclaimer">Disclaimer: This application is an independent third-party tool and is NOT affiliated with, endorsed by, or associated with LG Electronics Inc. "LG" and "NetCast" are registered trademarks of LG Electronics Inc.</p>
         </footer>
     </main>
 </body>
