@@ -34,7 +34,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>NetCast connects to your LG TV over your local network to send remote control commands.</string>
+	<string>NetCastApp connects to your LG TV over your local network to send remote control commands.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>

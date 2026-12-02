@@ -1,21 +1,21 @@
-# 📺 NetCast
+# 📺 NetCastApp
 *A fast, ad-free, cross-platform smart TV remote.*
 
 When my physical LG TV remote finally gave up the ghost, I refused to buy a replacement or download one of those spammy, ad-filled remote apps from the App Store. So, I built my own. 
 
-NetCast talks directly to your TV over your local network (using the ROAP protocol)—meaning it's completely ad-free, respects your privacy, and has absolutely zero lag.
+NetCastApp talks directly to your TV over your local network (using the ROAP protocol)—meaning it's completely ad-free, respects your privacy, and has absolutely zero lag.
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/screenshot_1.jpeg" width="30%" alt="NetCast Screenshot 1" />
-  <img src="docs/assets/screenshot_2.jpeg" width="30%" alt="NetCast Screenshot 2" />
-  <img src="docs/assets/screenshot_3.jpeg" width="30%" alt="NetCast Screenshot 3" />
+  <img src="docs/assets/screenshot_1.jpeg" width="30%" alt="NetCastApp Screenshot 1" />
+  <img src="docs/assets/screenshot_2.jpeg" width="30%" alt="NetCastApp Screenshot 2" />
+  <img src="docs/assets/screenshot_3.jpeg" width="30%" alt="NetCastApp Screenshot 3" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot_6.jpeg" width="30%" alt="NetCast Screenshot 4" />
-  <img src="docs/assets/screenshot_4.jpeg" width="30%" alt="NetCast Screenshot 5" />
-  <img src="docs/assets/screenshot_5.jpeg" width="30%" alt="NetCast Screenshot 6" />
+  <img src="docs/assets/screenshot_6.jpeg" width="30%" alt="NetCastApp Screenshot 4" />
+  <img src="docs/assets/screenshot_4.jpeg" width="30%" alt="NetCastApp Screenshot 5" />
+  <img src="docs/assets/screenshot_5.jpeg" width="30%" alt="NetCastApp Screenshot 6" />
 </p>
 
 ## Features
@@ -33,10 +33,10 @@ NetCast talks directly to your TV over your local network (using the ROAP protoc
 2. Download the latest `NetCastApp.apk`.
 3. Install it directly on your phone (you might need to allow "Install from unknown sources").
 
-> **Upgrading from v1.0?** Version 1.1 is signed with a new key, so Android won't install it over the old app. Uninstall NetCast first, then install the new APK. You'll need to pair with your TV again once.
+> **Upgrading from v1.0?** Version 1.1 is signed with a new key, so Android won't install it over the old app. Uninstall NetCastApp first, then install the new APK. You'll need to pair with your TV again once.
 
 ### Web App (Self-Hosted)
-Don't want to install a mobile app? You can run NetCast right from any web browser by spinning up the lightweight proxy server. There are two interchangeable versions; pick whichever runtime you already have.
+Don't want to install a mobile app? You can run NetCastApp right from any web browser by spinning up the lightweight proxy server. There are two interchangeable versions; pick whichever runtime you already have.
 
 **Node.js (18 or newer):**
 ```bash
