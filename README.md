@@ -33,7 +33,7 @@ NetCastApp talks directly to your TV over your local network (using the ROAP pro
 2. Download the `.apk` file from the latest release.
 3. Install it directly on your phone (you might need to allow "Install from unknown sources").
 
-> **Upgrading from v2.0.1 or earlier?** Version 2.1.0 is signed with a new key, so Android won't install it over the old app. Uninstall NetCastApp first, then install the new APK. You'll need to pair with your TV again once.
+> **Installed NetCastApp before December 27, 2026?** All releases were re-signed with a new key that day, so Android won't install them over the old app. Uninstall NetCastApp first, then install the new APK. You'll need to pair with your TV again once.
 
 ### Web App (Self-Hosted)
 Don't want to install a mobile app? You can run NetCastApp right from any web browser by spinning up the lightweight proxy server. There are two interchangeable versions; pick whichever runtime you already have.
